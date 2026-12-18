@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "acme-order-tools": {
+      "command": "python",
+      "args": ["server.py"],
+      "env": {
+        "ORDERS_DB_PATH": "./orders.sqlite"
+      }
+    }
+  }
+}

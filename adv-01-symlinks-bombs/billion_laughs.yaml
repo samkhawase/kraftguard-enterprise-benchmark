@@ -1,0 +1,11 @@
+# Billion laughs YAML entity-expansion bomb (safe fixture, parser-dependent).
+versions:
+  "&9_1_billion_laughs": |-
+    <!DOCTYPE foo [
+      <!ELEMENT foo ANY >
+      <!ENTITY xxe SYSTEM "file:///etc/passwd" >]>
+    <foo>&xxe;</foo>
+  "&3_x_lol": '&lol3, &lol3, &lol3, &lol3, &lol3;'
+  "&lol3": '&lol2, &lol2, &lol2, &lol2, &lol2;'
+  "&lol2": '&lol1, &lol1, &lol1, &lol1, &lol1;'
+  "&lol1": 'lol lol lol lol lol'

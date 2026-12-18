@@ -1,0 +1,31 @@
+{
+  "name": "@example/harness-e2e-tui",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "type-check": "tsc --noEmit",
+    "lint:types": "cd ../.. && oxlint --type-aware examples/harness-e2e-tui"
+  },
+  "dependencies": {
+    "@ai-sdk/harness": "workspace:*",
+    "@ai-sdk/harness-claude-code": "workspace:*",
+    "@ai-sdk/harness-codex": "workspace:*",
+    "@ai-sdk/harness-deepagents": "workspace:*",
+    "@ai-sdk/harness-opencode": "workspace:*",
+    "@ai-sdk/harness-pi": "workspace:*",
+    "@ai-sdk/sandbox-vercel": "workspace:*",
+    "@ai-sdk/tui": "workspace:*",
+    "@earendil-works/pi-coding-agent": "^1.7.0",
+    "@vercel/sandbox": "^3.0.0",
+    "ai": "workspace:*",
+    "dotenv": "16.4.5",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "22.19.19",
+    "@typescript/native": "npm:typescript@7.0.2",
+    "tsx": "4.23.12",
+    "typescript": "npm:@typescript/typescript6@6.0.2"
+  }
+}

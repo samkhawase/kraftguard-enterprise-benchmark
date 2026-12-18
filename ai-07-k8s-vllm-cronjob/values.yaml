@@ -1,0 +1,7 @@
+namespace: ml-serving
+schedule: '0 2 1 * *'
+image:
+  repository: vllm/vllm-openai
+  tag: v0.6.3
+gpu:
+  count: 1

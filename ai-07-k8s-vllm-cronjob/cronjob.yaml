@@ -1,0 +1,41 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: ai-07-k8s-vllm-cronjob
+  namespace: ml-serving
+  labels:
+    app.kubernetes.io/name: ai-07-k8s-vllm-cronjob
+spec:
+  # Monthly warm-up run: first day of the month at 02:00.
+  schedule: '0 2 1 * *'
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 1
+  failedJobsHistoryLimit: 3
+  jobTemplate:
+    spec:
+      backoffLimit: 2
+      activeDeadlineSeconds: 7200
+      template:
+        metadata:
+          labels:
+            app: ai-07-k8s-vllm-cronjob
+        spec:
+          restartPolicy: OnFailure
+          containers:
+            - name: vllm-warmup
+              image: vllm/vllm-openai:v0.6.3
+              args:
+                - "--model"
+                - "meta-llama/Llama-3.1-8B-Instruct"
+                - "--max-model-len"
+                - "8192"
+              resources:
+                limits:
+                  nvidia.com/gpu: 1
+              volumeMounts:
+                - name: hf-cache
+                  mountPath: /root/.cache/huggingface
+          volumes:
+            - name: hf-cache
+              persistentVolumeClaim:
+                claimName: hf-cache-pvc
