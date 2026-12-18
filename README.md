@@ -29,18 +29,3 @@ Enterprise AI governance requires accurate, zero-blind-spot discovery across het
 ## Non-AI Control Apps (`nonai-01-*` – `nonai-36-*`)
 
 The 36 control repositories span Python (Flask), Go (Gin), Node.js (Express), and standard enterprise microservices with zero AI dependencies, models, IaC AI resources, or AI secrets. Expected detection rate: **0% false positives**.
-
-## Independent Verification
-
-Run `kraftguard-scan` against the cloned repository (or individual subdirectories) to reproduce discovery and governance findings:
-
-```bash
-git clone https://github.com/samkhawase/kraftguard-enterprise-benchmark.git
-cd kraftguard-enterprise-benchmark
-
-# Scan the entire 50-project corpus
-kraftguard-scan .
-
-# Or scan an individual project
-kraftguard-scan ./ai-05-mcp-server
-```
